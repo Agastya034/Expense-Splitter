@@ -1,8 +1,6 @@
 package Data;
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.List;
-
 /**
  * One shared Bill for a group.
  */
@@ -14,20 +12,20 @@ public class Bill {
     private final long amount;                  // in cents 
     private final String paid;                  // Who paid
     private final String date;                  // Year-Month-Day format
-    private final List<IndividualSplit> splits;
+    private final ArrayList<IndividualSplit> splits;
 
-    public Bill(int id, String title, String reason, long amount, String paid) {
+    public Bill(int id, String title, long amount, String paid, String reason, ArrayList<IndividualSplit> splits) {
         if (title == null || title.trim().isEmpty()) {
             throw new IllegalArgumentException("Must provide a title.");
-        }
-        if (reason == null || reason.trim().isEmpty()) {
-            throw new IllegalArgumentException("Must provide a reason.");
         }
         if (amount <= 0) {
             throw new IllegalArgumentException("Invalid amount has to be more than $0.00.");
         }
         if (paid == null || paid.trim().isEmpty()) {
-            throw new IllegalArgumentException("Someone has to have paid.");
+            throw new IllegalArgumentException("Must provide who paid.");
+        }
+        if (reason == null || reason.trim().isEmpty()) {
+            throw new IllegalArgumentException("Must provide a reason.");
         }
         this.id = id;
         this.title = title.trim();
@@ -35,15 +33,11 @@ public class Bill {
         this.amount = amount;
         this.paid = paid.trim();
         this.date = LocalDate.now().toString();  // Automatically fills the current date in
-        this.splits = new ArrayList<>();
+        this.splits = new ArrayList<>(splits);   // a copy so changes original bill      
     }
 
-    public List<IndividualSplit> getSplits() {
-        return splits;
-    }
-
-    public void addSplit(IndividualSplit split) {
-        splits.add(split);
+    public ArrayList<IndividualSplit> getSplits() {
+        return new ArrayList<>(splits);         // Make a copy so nothing can be changed once made
     }
 
     public int getId() {
@@ -80,11 +74,17 @@ public class Bill {
         }
         return total == amount;
     }
-
+    /** 
+    #1 Title - $90.00 (Who paid on Date)
+     * Reason
+     * X owes $30.00
+     * Y owes $30.00
+     * Z owes $30.00
+    */
     @Override
     public String toString() {
         String str = String.format("#%d %s - $%d.%02d (%s paid on %s)", id, title, amount / 100, amount % 100, paid, date) + "\n";
-        str = str +reason;
+        str = str + reason;
         for (IndividualSplit x : splits) {
             str = str + "\n" + x;
         }
