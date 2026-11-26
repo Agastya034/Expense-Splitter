@@ -32,19 +32,19 @@ public class Group {
     /*
      *Adds a username to the group
      */
-    public void addMember(String username) {
+    public void addPeople(String username) {
         if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Must provide a username.");
         }
         username = username.trim();
 
-        if (hasMember(username)) {
+        if (hasPeople(username)) {
             throw new IllegalArgumentException(username + " is already included");
         }
         people.add(username);
     }
 
-    public boolean hasMember(String username) {
+    public boolean hasPeople(String username) {
         if (username == null) {
             return false;
         }
@@ -76,7 +76,7 @@ public class Group {
      */
     public Bill createBill(String title, long amount, String paid, String reason, ArrayList<IndividualSplit> splits){
         Bill bill = new Bill(nextBillId, title, amount, paid, reason, splits);  
-        if (!hasMember(bill.getPaid())) {
+        if (!hasPeople(bill.getPaid())) {
             throw new IllegalArgumentException(bill.getPaid() + " is not included in the group.");
         }
         for (int i = 0; i < splits.size(); i++) {
@@ -88,7 +88,7 @@ public class Group {
         }
         for (IndividualSplit x : bill.getSplits()) {
             String name = x.getUsername();
-            if (!hasMember(name)) {
+            if (!hasPeople(name)) {
                 throw new IllegalArgumentException(name + " is not included in the group.");
             }
         }

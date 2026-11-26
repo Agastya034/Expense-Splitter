@@ -2,6 +2,7 @@ package Data;
 /**
  * This class represents one person or one user from the class person using the app. A user is
  * represented by a username and a password. The password must be at least 5 characters long.
+ * Specifically made for the log in process.
  */
 public class User {
 

@@ -6,7 +6,7 @@ import java.util.ArrayList;
  */
 public class Bill {
 
-    private final int id;                       // id number assigned by 1,2,3 ... so it never repeats
+    private final int id;                       // id number assigned by 1,2,3 so it doens't repeat
     private final String title;                 // What the bill was for
     private final String reason;                // Why the bill is there
     private final long amount;                  // in cents 

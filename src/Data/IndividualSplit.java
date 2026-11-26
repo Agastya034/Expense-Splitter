@@ -10,7 +10,13 @@ public class IndividualSplit {
     private long amountOwed;
 
     public IndividualSplit(String username, long amountOwed) {
-        this.username = username;
+        if (username == null || username.trim().isEmpty()) {
+            throw new IllegalArgumentException("Must provide a username.");
+        }
+        this.username = username.trim();
+        if (amountOwed <= 0) {
+            throw new IllegalArgumentException("Invalid amount has to be more than $0.00.");
+        }
         this.amountOwed = amountOwed;
     }
 
