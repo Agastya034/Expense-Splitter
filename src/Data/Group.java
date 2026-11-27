@@ -29,9 +29,7 @@ public class Group {
         return new ArrayList<>(bills);
     }
 
-    /*
-     *Adds a username to the group
-     */
+    //Adds a username to the group
     public void addPeople(String username) {
         if (username == null || username.trim().isEmpty()) {
             throw new IllegalArgumentException("Must provide a username.");
@@ -71,8 +69,8 @@ public class Group {
 
 
     /**
-     * Makes a new bill. Checks if the members in the bill are valid and that there are no duplicates.
-     * Then if bill is valid adds it to the list of bills and increments the Bill ID so each group has a uniqie Bill ID.
+     * Makes a new bill. Check if thepeople in the bill are valid. If bill is valid adds it to the list 
+     * of bills and sets a bill ID so each bill unique.
      */
     public Bill createBill(String title, long amount, String paid, String reason, ArrayList<IndividualSplit> splits){
         Bill bill = new Bill(nextBillId, title, amount, paid, reason, splits);  

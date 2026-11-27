@@ -14,12 +14,17 @@ public class App {
     static User loggedIn = null;                          // null means nobody has logged in
 
     public static void main(String[] args){
+        StoreData.SaveData saved = StoreData.loadAndRead();
+        allUsers = saved.savedUsers;
+        allGroups = saved.savedGroups;
         IO.println("Welcome to Expense Splitter ");
         while (true) {
             IO.println();
             IO.println("1. Create Account");
             IO.println("2. Log in");
             IO.println("3. Quit");
+            IO.println("4. Reset all data");
+            IO.println();
             int answer = Choice("Type here: ");
             if (answer == 1) {
                 createAccount();
@@ -37,6 +42,9 @@ public class App {
                 IO.println("Goodbye have a good day!");
                 break;
             } 
+            else if (answer == 4) {
+                resetData();
+            }
             else {
                 IO.println("Pick one of the options.");
             }
@@ -50,21 +58,23 @@ public class App {
             IO.println("Username already taken. Use a different one.");
             return;
         }
-        IO.print("Create password (atleast 5 characters long): ");
+        IO.print("Create password (at least 5 characters long): ");
         String password = in.nextLine().trim();
         try {
             allUsers.add(new User(username, password));
+            StoreData.saveAndStore(allUsers, allGroups);
             IO.println("Account has been created. You can now log in.");
             login();
         } catch (IllegalArgumentException e) {
             IO.println(e.getMessage());
         }
     }
+
     // login for a user
     static void login() {
-        IO.println("Enter username: ");
+        IO.print("Enter username: ");
         String username = in.nextLine().trim();
-        IO.println("Enter password: ");
+        IO.print("Enter password: ");
         String password = in.nextLine().trim();
         User x = findUser(username);
         if (x == null || !x.checkPassword(password)) {
@@ -74,9 +84,29 @@ public class App {
         loggedIn = x;
         IO.println(loggedIn.getUsername() + " successful log in.");
     }
+
+    // resets everything
+    static void resetData() {
+        IO.print("This deletes all data. Type yes to confirm: ");
+        String response = in.nextLine().trim();
+        if (response.equalsIgnoreCase("yes")) {
+            allUsers.clear();
+            allGroups.clear();
+            StoreData.saveAndStore(allUsers, allGroups);
+            IO.println("All data has been erased.");
+        }
+        else {
+            IO.println("Reset canceled.");
+        }
+    }
+
+
+
     //main dashboard
     static void dashBoard() {
         while (loggedIn != null) {
+            IO.println();
+            IO.println("-------------------------------------------");
             IO.println();
             IO.println("Logged in as " + loggedIn.getUsername());
             IO.println("1. Create a group");
@@ -86,7 +116,9 @@ public class App {
             IO.println("5. View a group");
             IO.println("6. Settle up");
             IO.println("7. Log out");
+            IO.println();
             int answer = Choice("Type here: ");
+            IO.println();
             if (answer == 1) {
                 createGroup();
             } else if (answer == 2) {
@@ -105,10 +137,11 @@ public class App {
             } else {
                 IO.println("Invalid input. Pick one of the options.");
             }
+        StoreData.saveAndStore(allUsers, allGroups);
         }
     }
     static void createGroup() {
-        IO.println("Group name: ");
+        IO.print("Group name: ");
         String name = in.nextLine().trim();
         try {
             Group x = new Group(name);
@@ -125,7 +158,7 @@ public class App {
         if (x == null) {
             return;
         }
-        IO.println("Enter Username to add: ");
+        IO.print("Enter username to add: ");
         String answer = in.nextLine().trim();
         User y = findUser(answer);
         if (y == null) {
@@ -134,7 +167,7 @@ public class App {
         }
         try {
             x.addPeople(y.getUsername());
-            IO.println("Succesfully added " + y.getUsername() + " to " + x.getLabel() + " Group.");
+            IO.println("Successfully added " + y.getUsername() + " to " + x.getLabel() + " Group.");
         } catch (IllegalArgumentException e) {
             IO.println(e.getMessage());
         }
@@ -145,14 +178,18 @@ public class App {
         if (x == null) {
             return;
         }
-        IO.println("Enter title for the bill: ");
+        IO.print("Enter title for the bill: ");
         String title = in.nextLine().trim();
-        IO.println("Enter quick note of the bill: ");
+        IO.print("Enter quick note of the bill: ");
         String reason = in.nextLine().trim();
-        IO.println("Enter who paid: ");
+        IO.print("Enter who paid: ");
         String paid = in.nextLine().trim();
+        User y = findUser(paid);
+        if (y != null) {
+            paid = y.getUsername();
+        }
         long amount = convertDollarToCents("Amount: $");
-        IO.println("Names for everyone splliting it (seperate by commas): ");
+        IO.print("Names for everyone splitting it (separate by commas): ");
         String str = in.nextLine().trim();
         ArrayList<String> members = new ArrayList<>();
         if (str.isEmpty()) {
@@ -160,16 +197,22 @@ public class App {
         } else {
             for (String name : str.split(",")) {
                 if (!name.trim().isEmpty()) {
-                    members.add(name.trim());
+                    User z = findUser(name.trim());
+                    if (z == null) {
+                        members.add(name.trim());
+                    }
+                    else {
+                        members.add(z.getUsername());
+                    }
                 }
             }
         }
         if (members.isEmpty()) {
-            IO.println("Atleast one person needed.");
+            IO.println("At least one person needed.");
             return;
         }
-        ArrayList<IndividualSplit> splits = equalSplits(members, amount);
         try {
+            ArrayList<IndividualSplit> splits = equalSplits(members, amount);
             Bill b = x.createBill(title, amount, paid, reason, splits);
             IO.println("Added bill:");
             IO.println(b);   
@@ -188,9 +231,10 @@ public class App {
             return;
         }
         IO.println(x);
+        IO.println();
         int id = Choice("Give the id of the bill you want to remove: ");
         if (x.removeBill(id)) {
-            IO.println("Succesfully removed bill #" + id + ".");
+            IO.println("Successfully removed bill #" + id + ".");
         } else {
             IO.println("No bill with id " + id + ".");
         }
@@ -266,8 +310,9 @@ public class App {
             IO.println((i + 1) + ". " + specificGroups.get(i).getLabel());
         }
         int answer = Choice("Type here: ");
+        IO.println();
         if (answer < 1 || answer > specificGroups.size()) {
-            IO.println("That's and invalid choice.");
+            IO.println("That's an invalid choice.");
             return null;
         }
         return specificGroups.get(answer - 1);
@@ -277,7 +322,7 @@ public class App {
      * Read a line input and trims it. If crashes returns -1 so it can ask again.
      */
     static int Choice(String question) {
-        IO.println(question);
+        IO.print(question);
         String str = in.nextLine().trim();
         try {
             return Integer.parseInt(str);

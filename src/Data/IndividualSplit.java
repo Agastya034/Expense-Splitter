@@ -1,8 +1,5 @@
 package Data;
-/**
- * An individual split for an individual user for a specific event. 
- * 
- */
+// An individual split for an individual user for a specific event. 
 
 public class IndividualSplit {
     private String username;
