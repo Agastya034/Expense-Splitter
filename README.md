@@ -13,11 +13,11 @@ At first a user can create an account or log in using a username and password. A
 ![System diagram](system-diagram.png)
 
 ## Tech Stack
-Language: Java
-Libraries: GSON (for saving and loading)
-Data Storage: Json files 
-Tools: Git and Github
-Interface: the command line
+- Language: Java
+- Libraries: GSON (for saving and loading)
+- Data Storage: Json files 
+- Tools: Git and Github
+- Interface: the command line
 
 
 ## Setup

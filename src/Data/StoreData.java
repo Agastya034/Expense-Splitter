@@ -1,8 +1,6 @@
 package Data;
 import com.google.gson.*;
-import com.google.gson.stream.*;
 import java.io.*;
-import java.time.LocalDate;
 import java.util.ArrayList;
 
 // Saves the users and groups into one file and loads them. Can reread and edit this file.
@@ -59,33 +57,5 @@ public class StoreData {
             return new SaveData();
         }
     }
-
-    private static class LocalDateAdapter extends TypeAdapter<LocalDate> {
-        
-        // Write the localDate in String format
-        @Override
-        public void write(JsonWriter out, LocalDate date) throws IOException {
-            if (date == null) {
-                out.nullValue();
-            } else {
-                out.value(date.toString());
-            }
-        }
-
-        @Override
-        // Reads a localDate and converts it to a string
-        public LocalDate read(JsonReader in) throws IOException {
-            if (in.peek() == JsonToken.NULL) {
-                in.nextNull();
-                return null;
-            }
-            return LocalDate.parse(in.nextString());
-        }
-    }
-
-    private static final Gson dataStorer = new GsonBuilder()
-            .registerTypeAdapter(LocalDate.class, new LocalDateAdapter())
-            .create();
-
-    
+    private static final Gson dataStorer = new Gson();
 }
