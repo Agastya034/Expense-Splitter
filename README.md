@@ -10,8 +10,7 @@ Currently, when roommates or friends want to share costs for multiple transactio
 ## How It Works
 At first a user can create an account or log in using a username and password. After this is done the user can see what groups (like roomates, friends, or going on a vacation) they belong to and are a part of. A user can only be in a group if their account has been added to the group. Inside these groups they can create a specific bill to keep track of how much users owe for that bill. These bills can be split evenly or entered manually too. These bills once created can't be edited but they can be removed. The app then takes these specific bills and calculates who owe how much to whom in the group. All of this information is also saved so it's still there next time the App is opened. 
 
-![System diagram](docs/system-diagram.png)
-
+![System diagram](system-diagram.png)
 
 ## Tech Stack
 Language: Java
@@ -31,34 +30,73 @@ Interface: the command line
 
 ## Example
 ```text
-1. Create an Account
-2. Log In
-> 1
-Username: Bob
-Password: Bob123
-Account Created!
+-------------------------------------------
 
-> 2
-Username: Bob
-Password: Bob123
-Welcome, Bob!
+Logged in as alex
+1. Create a group
+2. Add a person to a group
+3. Add a bill
+4. Remove a bill
+5. View a group
+6. Settle up
+7. Log out
 
-1. View my groups
-2. Create a group
-> 2
-Group name: Roommates
-Add member: Sam
-Group created.
+Type here: 3
 
-Add Bill:
-Note: Groceries
-Amount: 60.00
-Paid by: Bob
-Split evenly? (yes/no): yes
-Bill added.
+Pick a group:
+1. roomates
+Type here: 1
 
-View Balances
-Sam owes Bob $30.00
+Enter title for the bill: dinner
+Enter quick note of the bill: friday
+Enter who paid: alex
+Amount: $60.00
+Names for everyone splitting it (separate by commas): alex,sam,bob
+Split equally? (yes/no): yes
+Added bill:
+#1 dinner - $60.00 (alex paid on 2026-11-28)
+firday
+alex owes $20.00
+sam owes $20.00
+bob owes $20.00
+
+-------------------------------------------
+Pick a group:
+1. roomates
+Type here: 1
+
+
+Balances:
+alex is owed $40.00
+sam owes $20.00
+bob owes $20.00
+
+To settle up:
+sam pays alex $20.00
+bob pays alex $20.00
+
+-------------------------------------------
+
+Logged in as alex
+1. Create a group
+2. Add a person to a group
+3. Add a bill
+4. Remove a bill
+5. View a group
+6. Settle up
+7. Log out
+
+Type here: 7
+
+Logged out.
+
+1. Create Account
+2. Log in
+3. Quit
+4. Reset all data
+
+Type here: 3
+Goodbye have a good day!
 ```
 
 
@@ -75,7 +113,11 @@ Sam owes Bob $30.00
 - [x] Save and load all data with Gson
 - [x] Split bills unevenly (schedule)
 - [x] Write the README
-- [ ] Record the demo video
+- [x] Record the demo video
+- [ ] Have a smoother process for User
+- [ ] Build a working GUI
+
 
 
 ## Demo
+https://app.screencastify.com/watch/MzF5IUPI5cI8QbqiCbbC
