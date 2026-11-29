@@ -211,15 +211,28 @@ public class App {
             IO.println("At least one person needed.");
             return;
         }
+        IO.print("Split equally? (yes/no): ");
+        String response = in.nextLine().trim();
         try {
-            ArrayList<IndividualSplit> splits = equalSplits(members, amount);
+            ArrayList<IndividualSplit> splits;
+            while (!response.equalsIgnoreCase("yes") && !response.equalsIgnoreCase("no")) {
+                IO.print("Type yes or no: ");
+                response = in.nextLine().trim();
+            }
+            if (response.equalsIgnoreCase("yes")) {
+                splits = equalSplits(members, amount);
+            } else {
+                splits = customSplits(members, amount);
+            }
             Bill b = x.createBill(title, amount, paid, reason, splits);
             IO.println("Added bill:");
-            IO.println(b);   
-        } catch (IllegalArgumentException e) {
+            IO.println(b);
+        } 
+        catch (IllegalArgumentException e) {
             IO.println(e.getMessage());
         }
     }
+    
 
     static void removeBills() {
         Group x = pickGroup();
@@ -368,6 +381,14 @@ public class App {
                 splitted = splitted + 1;
             }
             splits.add(new IndividualSplit(people.get(i), splitted));
+        }
+        return splits;
+    }
+    static ArrayList<IndividualSplit> customSplits(ArrayList<String> members, long amount) {
+        ArrayList<IndividualSplit> splits = new ArrayList<>();
+        for (String name : members) {
+            long share = convertDollarToCents(name + "'s share: $");
+            splits.add(new IndividualSplit(name, share));
         }
         return splits;
     }
